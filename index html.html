@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Premium Apparel & Outerwear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            900: '#111827',
+                            800: '#1f2937',
+                            accent: '#d97706', // Warm amber/leather tone
+                            light: '#f9fafb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased selection:bg-amber-600 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gray-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <span>FREE EXPRESS SHIPPING ON ORDERS OVER $150 • WINTER OUTERWEAR COLLECTION OUT NOW</span>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-gray-900 text-white rounded-lg flex items-center justify-center text-lg font-sans font-bold">A</span>
+                        AURA
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="filterCategory('all')" class="nav-link text-sm font-medium text-gray-900 hover:text-amber-600 transition-colors">All Collection</button>
+                    <button onclick="filterCategory('Jackets')" class="nav-link text-sm font-medium text-gray-600 hover:text-amber-600 transition-colors">Jackets & Coats</button>
+                    <button onclick="filterCategory('Tops')" class="nav-link text-sm font-medium text-gray-600 hover:text-amber-600 transition-colors">Shirts & Sweaters</button>
+                    <button onclick="filterCategory('Bottoms')" class="nav-link text-sm font-medium text-gray-600 hover:text-amber-600 transition-colors">Trousers & Denim</button>
+                    <button onclick="filterCategory('Accessories')" class="nav-link text-sm font-medium text-gray-600 hover:text-amber-600 transition-colors">Accessories</button>
+                </nav>
+
+                <!-- Right Actions: Search, Wishlist, Cart -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Search Input (Desktop) -->
+                    <div class="hidden lg:flex items-center bg-gray-100 rounded-full px-3 py-1.5 border border-transparent focus-within:border-gray-400 focus-within:bg-white transition-all">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+                        <input type="text" id="desktop-search" placeholder="Search jackets, wool..." class="bg-transparent border-none focus:outline-none text-sm px-2 w-40 xl:w-56 text-gray-800">
+                    </div>
+
+                    <!-- Mobile Search Toggle -->
+                    <button id="mobile-search-toggle" class="lg:hidden p-2 rounded-full text-gray-600 hover:bg-gray-100">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Wishlist Button -->
+                    <button onclick="toggleWishlistModal()" class="relative p-2 rounded-full text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="wishlist-badge" class="hidden absolute top-1 right-1 w-4 h-4 bg-amber-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCartDrawer()" class="relative p-2 rounded-full text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute top-1 right-1 w-4 h-4 bg-gray-900 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar (Expandable) -->
+            <div id="mobile-search-bar" class="hidden lg:hidden pb-3">
+                <div class="flex items-center bg-gray-100 rounded-xl px-3 py-2">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+                    <input type="text" id="mobile-search" placeholder="Search jackets, shirts, denim..." class="bg-transparent border-none focus:outline-none text-sm px-2 w-full text-gray-800">
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-2">
+            <button onclick="filterCategory('all'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg text-base font-medium text-gray-900 hover:bg-gray-100">All Collection</button>
+            <button onclick="filterCategory('Jackets'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-100">Jackets & Coats</button>
+            <button onclick="filterCategory('Tops'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-100">Shirts & Sweaters</button>
+            <button onclick="filterCategory('Bottoms'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-100">Trousers & Denim</button>
+            <button onclick="filterCategory('Accessories'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-100">Accessories</button>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="relative bg-gray-900 text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x800/111827/ffffff?text=AURA+OUTERWEAR+COLLECTION'"
+                 alt="Premium Leather Jacket" 
+                 class="w-full h-full object-cover object-center opacity-55">
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-900/70 to-transparent"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+            <div class="max-w-xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-amber-600/20 border border-amber-500/40 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-4">
+                    Autumn / Winter Edit
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+                    Crafted for the Elements. Tailored for You.
+                </h1>
+                <p class="text-base sm:text-lg text-gray-300 mb-8 leading-relaxed">
+                    Discover our signature collection of full-grain leather jackets, weather-resistant parkas, heavyweight knitwear, and everyday wardrobe essentials.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#catalog" onclick="filterCategory('Jackets')" class="px-6 py-3.5 bg-white text-gray-900 font-semibold rounded-xl hover:bg-gray-100 transition-all shadow-lg flex items-center gap-2">
+                        Shop Jackets
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#catalog" onclick="filterCategory('all')" class="px-6 py-3.5 bg-gray-800/80 backdrop-blur-sm border border-gray-600 text-white font-semibold rounded-xl hover:bg-gray-800 transition-all">
+                        Explore Full Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Guarantees / Features Bar -->
+    <section class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-amber-50 text-amber-700 rounded-xl">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-900">Authentic Materials</h4>
+                        <p class="text-xs text-gray-500">100% Full-grain leather & organic cotton</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-amber-50 text-amber-700 rounded-xl">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-900">Fast Worldwide Delivery</h4>
+                        <p class="text-xs text-gray-500">Tracked express shipping in 2-4 days</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-amber-50 text-amber-700 rounded-xl">
+                        <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-900">30-Day Easy Returns</h4>
+                        <p class="text-xs text-gray-500">Free size exchanges on all orders</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-amber-50 text-amber-700 rounded-xl">
+                        <i data-lucide="ruler" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-900">Tailored Fit Guarantee</h4>
+                        <p class="text-xs text-gray-500">Detailed size guide on every item</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Storefront Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Catalog Header & Filter Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-gray-200">
+            <div>
+                <h2 id="catalog-title" class="text-2xl sm:text-3xl font-bold text-gray-900">All Collection</h2>
+                <p id="product-count" class="text-sm text-gray-500 mt-1">Showing 12 curated pieces</p>
+            </div>
+
+            <!-- Category Pills & Sort Dropdown -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                    <button onclick="filterCategory('all')" data-cat="all" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-gray-900 text-white transition-all">All</button>
+                    <button onclick="filterCategory('Jackets')" data-cat="Jackets" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 transition-all">Jackets</button>
+                    <button onclick="filterCategory('Tops')" data-cat="Tops" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 transition-all">Tops</button>
+                    <button onclick="filterCategory('Bottoms')" data-cat="Bottoms" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 transition-all">Bottoms</button>
+                    <button onclick="filterCategory('Accessories')" data-cat="Accessories" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 transition-all">Accessories</button>
+                </div>
+
+                <!-- Sort Selector -->
+                <select id="sort-select" onchange="applyFiltersAndSort()" class="px-3.5 py-2 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm font-medium text-gray-700 focus:outline-none focus:border-gray-900">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 mt-8">
+            <!-- Products injected dynamically via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-20">
+            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900">No items found</h3>
+            <p class="text-sm text-gray-500 mt-1 mb-4">Try adjusting your search query or clearing active filters.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-xl hover:bg-gray-800">
+                Reset All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Featured Outerwear Editorial Spotlight -->
+    <section class="bg-gray-900 text-white py-16 my-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/1f2937/ffffff?text=Signature+Bomber+Series'"
+                         alt="Signature Jacket Craftsmanship" 
+                         class="w-full h-80 sm:h-96 object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                <div>
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Craftsmanship Spotlight</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">The Heritage Jacket Series</h3>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+                        Every jacket in our outerwear collection undergoes a 42-step tailoring process. Featuring water-repellent waxed cotton, ethically sourced shearling linings, and heavy-duty YKK brass hardware built to last decades.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+                            <span>Storm-sealed seams & windproof outer shell</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+                            <span>Breathable quilted satin interior lining</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+                            <span>Lifetime hardware & stitching warranty</span>
+                        </li>
+                    </ul>
+                    <button onclick="openProductModal(1)" class="px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-xl transition-colors">
+                        Inspect Flagship Leather Jacket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-gray-200">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="font-serif text-2xl font-bold text-gray-900 flex items-center gap-2">
+                        <span class="w-7 h-7 bg-gray-900 text-white rounded-lg flex items-center justify-center text-base font-sans">A</span>
+                        AURA
+                    </span>
+                    <p class="text-sm text-gray-500 mt-3 leading-relaxed">
+                        Modern essentials, rugged outerwear, and timeless silhouettes designed for everyday resilience.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3">Shop</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><button onclick="filterCategory('Jackets')" class="hover:text-gray-900">Leather & Bomber Jackets</button></li>
+                        <li><button onclick="filterCategory('Jackets')" class="hover:text-gray-900">Winter Parkas & Coats</button></li>
+                        <li><button onclick="filterCategory('Tops')" class="hover:text-gray-900">Knitwear & Flannels</button></li>
+                        <li><button onclick="filterCategory('Bottoms')" class="hover:text-gray-900">Selvedge Denim & Chinos</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3">Customer Care</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><button onclick="openSizeGuideModal()" class="hover:text-gray-900">Size & Fit Guide</button></li>
+                        <li><span class="cursor-pointer hover:text-gray-900">Shipping & Returns</span></li>
+                        <li><span class="cursor-pointer hover:text-gray-900">Leather Care Instructions</span></li>
+                        <li><span class="cursor-pointer hover:text-gray-900">Track Your Order</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3">Newsletter</h4>
+                    <p class="text-sm text-gray-500 mb-3">Get 15% off your first jacket or apparel order.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" required placeholder="Enter your email" class="w-full px-3.5 py-2 bg-gray-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+                        <button type="submit" class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-xl hover:bg-gray-800">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400">
+                <p>&copy; 2026 AURA Apparel & Outerwear. All rights reserved.</p>
+                <div class="flex space-x-4 mt-3 sm:mt-0">
+                    <span>Privacy Policy</span>
+                    <span>Terms of Service</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODALS & SLIDE-OVER DRAWERS                -->
+    <!-- ========================================== -->
+
+    <!-- 1. Product Quick-View Modal -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative animate-fade-in">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 p-2 bg-white/80 hover:bg-white rounded-full text-gray-700 shadow">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="product-modal-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Shopping Cart Slide-Over Drawer -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+        <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col h-full">
+                <!-- Cart Header -->
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Your Shopping Bag
+                    </h3>
+                    <button onclick="toggleCartDrawer()" class="p-2 text-gray-400 hover:text-gray-700 rounded-lg">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Free Shipping Progress Bar -->
+                <div class="bg-amber-50 px-6 py-3 border-b border-amber-100">
+                    <p id="shipping-msg" class="text-xs font-medium text-amber-900 mb-1.5">Add $150.00 more for FREE Express Shipping!</p>
+                    <div class="w-full bg-amber-200 rounded-full h-1.5">
+                        <div id="shipping-bar" class="bg-amber-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Cart items injected here -->
+                </div>
+
+                <!-- Cart Footer & Checkout Trigger -->
+                <div id="cart-footer" class="border-t border-gray-200 p-6 bg-gray-50">
+                    <!-- Promo Code -->
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="promo-input" placeholder="Promo code (try AURA15)" class="flex-1 px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs focus:outline-none focus:border-gray-900">
+                        <button onclick="applyPromoCode()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-semibold rounded-xl transition-colors">Apply</button>
+                    </div>
+                    <div class="space-y-1.5 text-sm mb-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div id="discount-row" class="hidden flex justify-between text-emerald-600 font-medium">
+                            <span>Discount (15%)</span>
+                            <span id="cart-discount">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Shipping</span>
+                            <span id="cart-shipping">Calculated at checkout</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200">
+                            <span>Estimated Total</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+                    <button onclick="openCheckoutModal()" id="checkout-btn" disabled class="w-full py-3.5 bg-gray-900 disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-gray-800 text-white font-semibold rounded-xl shadow-md transition-all">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Checkout Simulation Modal -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-700 rounded-full">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <div id="checkout-form-view">
+                <h3 class="text-xl font-bold text-gray-900 mb-1">Express Checkout</h3>
+                <p class="text-xs text-gray-500 mb-6">Complete your order details below.</p>
+                
+                <form onsubmit="processOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Full Name</label>
+                        <input type="text" required placeholder="Alex Mercer" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gray-900">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Email Address</label>
+                            <input type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gray-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" required placeholder="+1 (555) 234-5678" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gray-900">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Shipping Address</label>
+                        <input type="text" required placeholder="742 Evergreen Terrace, Apt 4B" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gray-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Payment Method</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2 p-3 border border-gray-900 bg-gray-50 rounded-xl cursor-pointer">
+                                <input type="radio" name="payment" checked class="accent-gray-900">
+                                <span class="text-xs font-semibold">Credit / Debit Card</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border border-gray-200 rounded-xl cursor-pointer">
+                                <input type="radio" name="payment" class="accent-gray-900">
+                                <span class="text-xs font-semibold">Cash on Delivery</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-gray-200 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-600">Total Payable:</span>
+                        <span id="checkout-final-total" class="text-lg font-bold text-gray-900">$0.00</span>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-xl shadow-lg transition-all">
+                        Place Order Now
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Success View -->
+            <div id="checkout-success-view" class="hidden text-center py-6">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900">Order Confirmed!</h3>
+                <p class="text-sm text-gray-600 mt-2 mb-6">
+                    Thank you for shopping with AURA. Your jackets & apparel are being prepared for dispatch. Order #<span id="order-number" class="font-mono font-bold">AUR-8492</span>
+                </p>
+                <button onclick="closeCheckoutModal()" class="px-6 py-3 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Wishlist Modal -->
+    <div id="wishlist-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                    <i data-lucide="heart" class="w-5 h-5 text-amber-600 fill-amber-600"></i>
+                    Saved Wishlist
+                </h3>
+                <button onclick="toggleWishlistModal()" class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="wishlist-items" class="py-4 max-h-80 overflow-y-auto space-y-3">
+                <!-- Wishlist items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Size Guide Modal -->
+    <div id="size-guide-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900">Outerwear & Apparel Size Guide</h3>
+                <button onclick="closeSizeGuideModal()" class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 mb-4">Measurements are in inches. For layering heavy sweaters underneath jackets, we recommend sizing up.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700">
+                            <th class="p-2.5 border">Size</th>
+                            <th class="p-2.5 border">Chest (in)</th>
+                            <th class="p-2.5 border">Shoulder (in)</th>
+                            <th class="p-2.5 border">Sleeve Length (in)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600">
+                        <tr><td class="p-2.5 border font-semibold">S</td><td class="p-2.5 border">36 - 38</td><td class="p-2.5 border">17.5</td><td class="p-2.5 border">24.5</td></tr>
+                        <tr><td class="p-2.5 border font-semibold">M</td><td class="p-2.5 border">39 - 41</td><td class="p-2.5 border">18.2</td><td class="p-2.5 border">25.2</td></tr>
+                        <tr><td class="p-2.5 border font-semibold">L</td><td class="p-2.5 border">42 - 44</td><td class="p-2.5 border">19.0</td><td class="p-2.5 border">26.0</td></tr>
+                        <tr><td class="p-2.5 border font-semibold">XL</td><td class="p-2.5 border">45 - 47</td><td class="p-2.5 border">19.8</td><td class="p-2.5 border">26.8</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. PRODUCT CATALOG DATABASE
+        // ==========================================
+        const products = [
+            {
+                id: 1,
+                name: "Apex Full-Grain Leather Moto Jacket",
+                category: "Jackets",
+                price: 289.00,
+                oldPrice: 340.00,
+                rating: 4.9,
+                reviews: 142,
+                badge: "Bestseller",
+                material: "100% Full-Grain Cowhide Leather",
+                colors: ["#1f2937", "#78350f"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80",
+                description: "Hand-finished full-grain leather biker jacket featuring asymmetric heavy-duty brass zippers, quilted shoulder panels, and breathable satin lining."
+            },
+            {
+                id: 2,
+                name: "Nordic Weatherproof Down Parka",
+                category: "Jackets",
+                price: 245.00,
+                oldPrice: null,
+                rating: 4.8,
+                reviews: 98,
+                badge: "Winter Essential",
+                material: "Water-Repellent Nylon & 700-Fill Down",
+                colors: ["#1e3a8a", "#064e3b", "#111827"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80",
+                description: "Engineered for sub-zero temperatures. Features storm-flap closure, fleece-lined handwarmer pockets, and detachable faux-fur hood trim."
+            },
+            {
+                id: 3,
+                name: "Suede Shearling Aviator Bomber",
+                category: "Jackets",
+                price: 310.00,
+                oldPrice: 365.00,
+                rating: 5.0,
+                reviews: 64,
+                badge: "Limited Edition",
+                material: "Genuine Suede & Merino Shearling",
+                colors: ["#92400e", "#292524"],
+                sizes: ["M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
+                description: "A timeless flight-inspired bomber jacket crafted with supple tan suede and plush cream shearling collar for unmatched warmth and style."
+            },
+            {
+                id: 4,
+                name: "Vintage Washed Trucker Denim Jacket",
+                category: "Jackets",
+                price: 135.00,
+                oldPrice: null,
+                rating: 4.7,
+                reviews: 215,
+                badge: null,
+                material: "14oz Japanese Selvedge Denim",
+                colors: ["#3b82f6", "#1e293b"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=800&q=80",
+                description: "Rugged 14oz denim jacket washed for a broken-in vintage feel right out of the box. Includes deep interior welt pockets."
+            },
+            {
+                id: 5,
+                name: "Merino Wool Turtleneck Sweater",
+                category: "Tops",
+                price: 110.00,
+                oldPrice: 130.00,
+                rating: 4.8,
+                reviews: 87,
+                badge: "Layering Pick",
+                material: "100% Extra-Fine Merino Wool",
+                colors: ["#111827", "#d6d3d1", "#7f1d1d"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=800&q=80",
+                description: "Ultra-soft, temperature-regulating merino wool knit designed to layer effortlessly beneath leather or tailored wool jackets."
+            },
+            {
+                id: 6,
+                name: "Heavyweight Brushed Flannel Overshirt",
+                category: "Tops",
+                price: 88.00,
+                oldPrice: null,
+                rating: 4.6,
+                reviews: 154,
+                badge: null,
+                material: "100% Organic Brushed Cotton",
+                colors: ["#991b1b", "#14532d"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+                description: "Substantial enough to wear as a light jacket, soft enough to wear as a shirt. Features horn buttons and dual chest pockets."
+            },
+            {
+                id: 7,
+                name: "Tailored Wool-Blend Overcoat",
+                category: "Jackets",
+                price: 265.00,
+                oldPrice: 310.00,
+                rating: 4.9,
+                reviews: 73,
+                badge: "Tailored Fit",
+                material: "80% Italian Wool, 20% Cashmere",
+                colors: ["#d97706", "#1f2937"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
+                description: "Structured single-breasted camel overcoat tailored to drape cleanly over suits or casual knitwear."
+            },
+            {
+                id: 8,
+                name: "Slim-Tapered Raw Selvedge Jeans",
+                category: "Bottoms",
+                price: 125.00,
+                oldPrice: null,
+                rating: 4.7,
+                reviews: 190,
+                badge: null,
+                material: "13.5oz Red-Line Selvedge Cotton",
+                colors: ["#172554", "#09090b"],
+                sizes: ["30", "32", "34", "36"],
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
+                description: "Classic five-pocket construction with a modern tapered leg that molds to your body over time."
+            },
+            {
+                id: 9,
+                name: "Stretch Cotton Pleated Chinos",
+                category: "Bottoms",
+                price: 92.00,
+                oldPrice: 110.00,
+                rating: 4.5,
+                reviews: 112,
+                badge: null,
+                material: "98% Organic Cotton, 2% Elastane",
+                colors: ["#d6d3d1", "#3f6212", "#1e293b"],
+                sizes: ["30", "32", "34", "36"],
+                image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80",
+                description: "Smart-casual trousers engineered with subtle stretch for all-day comfort from office to evening."
+            },
+            {
+                id: 10,
+                name: "Quilted Field Utility Jacket",
+                category: "Jackets",
+                price: 178.00,
+                oldPrice: null,
+                rating: 4.8,
+                reviews: 84,
+                badge: "New Arrival",
+                material: "Diamond-Quilted Ripstop & Corduroy Collar",
+                colors: ["#365314", "#1e293b"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+                description: "Inspired by British countryside outerwear, featuring a contrasting corduroy collar, snap storm placket, and lightweight insulation."
+            },
+            {
+                id: 11,
+                name: "Cashmere-Blend Ribbed Beanie & Scarf Set",
+                category: "Accessories",
+                price: 75.00,
+                oldPrice: 95.00,
+                rating: 4.9,
+                reviews: 61,
+                badge: "Gift Favorite",
+                material: "70% Merino Wool, 30% Cashmere",
+                colors: ["#374151", "#92400e"],
+                sizes: ["One Size"],
+                image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80",
+                description: "Cold-weather accessory duo knitted in a plush fisherman's rib stitch for superior warmth without bulk."
+            },
+            {
+                id: 12,
+                name: "Full-Grain Leather Weekender Duffel",
+                category: "Accessories",
+                price: 220.00,
+                oldPrice: null,
+                rating: 4.9,
+                reviews: 49,
+                badge: null,
+                material: "Vegetable-Tanned Saddle Leather",
+                colors: ["#78350f", "#111827"],
+                sizes: ["One Size"],
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+                description: "Carry-on compliant travel bag crafted to match our leather outerwear line, complete with solid brass feet and padded strap."
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let state = {
+            category: 'all',
+            searchQuery: '',
+            sortBy: 'featured',
+            cart: [],      // Array of { product, size, qty }
+            wishlist: [],  // Array of product IDs
+            promoApplied: false
+        };
+
+        // ==========================================
+        // 3. INITIALIZATION & RENDERING
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts();
+            updateCartUI();
+            updateWishlistUI();
+
+            // Search Listeners
+            document.getElementById('desktop-search').addEventListener('input', (e) => {
+                state.searchQuery = e.target.value.toLowerCase();
+                applyFiltersAndSort();
+            });
+            document.getElementById('mobile-search').addEventListener('input', (e) => {
+                state.searchQuery = e.target.value.toLowerCase();
+                applyFiltersAndSort();
+            });
+
+            // Mobile Menu & Search Toggles
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+            document.getElementById('mobile-search-toggle').addEventListener('click', () => {
+                document.getElementById('mobile-search-bar').classList.toggle('hidden');
+            });
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // ==========================================
+        // 4. FILTERING, SORTING & PRODUCT GRID
+        // ==========================================
+        function filterCategory(cat) {
+            state.category = cat;
+            
+            // Update active pill styling
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-gray-900 text-white transition-all";
+                } else {
+                    btn.className = "cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 transition-all";
+                }
+            });
+
+            // Update Section Heading
+            const titles = {
+                'all': 'All Collection',
+                'Jackets': 'Jackets & Outerwear',
+                'Tops': 'Shirts & Knitwear',
+                'Bottoms': 'Trousers & Selvedge Denim',
+                'Accessories': 'Leather Goods & Accessories'
+            };
+            document.getElementById('catalog-title').textContent = titles[cat] || 'Collection';
+
+            applyFiltersAndSort();
+        }
+
+        function resetFilters() {
+            state.category = 'all';
+            state.searchQuery = '';
+            state.sortBy = 'featured';
+            document.getElementById('desktop-search').value = '';
+            document.getElementById('mobile-search').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            filterCategory('all');
+        }
+
+        function applyFiltersAndSort() {
+            state.sortBy = document.getElementById('sort-select').value;
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            // 1. Filter
+            let filtered = products.filter(p => {
+                const matchesCat = state.category === 'all' || p.category === state.category;
+                const matchesSearch = p.name.toLowerCase().includes(state.searchQuery) || 
+                                      p.category.toLowerCase().includes(state.searchQuery) ||
+                                      p.material.toLowerCase().includes(state.searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            // 2. Sort
+            if (state.sortBy === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.sortBy === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            // Update count
+            document.getElementById('product-count').textContent = `Showing ${filtered.length} curated ${filtered.length === 1 ? 'piece' : 'pieces'}`;
+
+            // Handle empty state
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // 3. Render Cards
+            grid.innerHTML = filtered.map(product => {
+                const isWishlisted = state.wishlist.includes(product.id);
+                return `
+                <div class="group bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Image Container -->
+                    <div class="relative aspect-[4/5] bg-gray-100 overflow-hidden">
+                        <img src="${product.image}" 
+                             onerror="this.src='https://placehold.co/600x750/e5e7eb/1f2937?text=${encodeURIComponent(product.name)}'"
+                             alt="${product.name}" 
+                             onclick="openProductModal(${product.id})"
+                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 cursor-pointer">
+                        
+                        <!-- Badge -->
+                        ${product.badge ? `
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-gray-900/90 backdrop-blur-xs text-white text-[11px] font-semibold rounded-lg">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+
+                        <!-- Wishlist Toggle Button -->
+                        <button onclick="toggleWishlist(${product.id})" 
+                                class="absolute top-3 right-3 p-2 rounded-full bg-white/90 hover:bg-white shadow-sm transition-transform active:scale-90"
+                                title="Save to Wishlist">
+                            <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'text-red-500 fill-red-500' : 'text-gray-700'}"></i>
+                        </button>
+
+                        <!-- Quick Add Overlay Button -->
+                        <div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                            <button onclick="openProductModal(${product.id})" 
+                                    class="w-full py-2.5 bg-white/95 hover:bg-gray-900 hover:text-white text-gray-900 text-xs font-semibold rounded-xl shadow-lg backdrop-blur-xs transition-colors flex items-center justify-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                Select Size & Quick View
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Details -->
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+                                <span>${product.category}</span>
+                                <span class="flex items-center gap-1 text-amber-600 font-medium">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                                    ${product.rating} (${product.reviews})
+                                </span>
+                            </div>
+                            <h3 onclick="openProductModal(${product.id})" class="text-sm sm:text-base font-semibold text-gray-900 hover:text-amber-700 cursor-pointer line-clamp-1">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-gray-500 mt-0.5 line-clamp-1">${product.material}</p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-base font-bold text-gray-900">$${product.price.toFixed(2)}</span>
+                                ${product.oldPrice ? `<span class="text-xs text-gray-400 line-through">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                            </div>
+                            <button onclick="quickAddDefault(${product.id})" 
+                                    class="px-3 py-1.5 bg-gray-900 hover:bg-amber-600 text-white text-xs font-medium rounded-lg transition-colors">
+                                + Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. PRODUCT QUICK-VIEW MODAL
+        // ==========================================
+        let selectedModalSize = null;
+
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            selectedModalSize = product.sizes[0]; // Default to first available size
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('product-modal-content');
+
+            content.innerHTML = `
+                <div class="bg-gray-100 aspect-square md:aspect-auto">
+                    <img src="${product.image}" 
+                         onerror="this.src='https://placehold.co/600x600/e5e7eb/1f2937?text=${encodeURIComponent(product.name)}'"
+                         alt="${product.name}" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">${product.category}</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">${product.name}</h2>
+                        
+                        <div class="flex items-center gap-3 mt-2">
+                            <span class="text-xl font-bold text-gray-900">$${product.price.toFixed(2)}</span>
+                            ${product.oldPrice ? `<span class="text-sm text-gray-400 line-through">$${product.oldPrice.toFixed(2)}</span>` : ''}
+                            <span class="text-xs bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full font-medium">In Stock</span>
+                        </div>
+
+                        <p class="text-sm text-gray-600 mt-4 leading-relaxed">${product.description}</p>
+
+                        <div class="mt-4 p-3 bg-gray-50 rounded-xl text-xs text-gray-700">
+                            <span class="font-semibold">Fabric & Craft:</span> ${product.material}
+                        </div>
+
+                        <!-- Size Selector -->
+                        <div class="mt-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-gray-900 uppercase">Select Size</span>
+                                <button onclick="openSizeGuideModal()" class="text-xs text-amber-700 underline hover:text-amber-800">Size Guide</button>
+                            </div>
+                            <div class="flex flex-wrap gap-2" id="modal-size-options">
+                                ${product.sizes.map((size, idx) => `
+                                    <button onclick="selectModalSize('${size}', this)" 
+                                            class="size-btn px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${idx === 0 ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'}">
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex gap-3">
+                        <button onclick="addToCart(${product.id}, selectedModalSize); closeProductModal();" 
+                                class="flex-1 py-3.5 bg-gray-900 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            Add to Bag
+                        </button>
+                        <button onclick="toggleWishlist(${product.id})" 
+                                class="p-3.5 border border-gray-200 hover:bg-gray-50 rounded-xl text-gray-700">
+                            <i data-lucide="heart" class="w-5 h-5 ${state.wishlist.includes(product.id) ? 'text-red-500 fill-red-500' : ''}"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function selectModalSize(size, btnElement) {
+            selectedModalSize = size;
+            document.querySelectorAll('#modal-size-options .size-btn').forEach(btn => {
+                btn.className = "size-btn px-4 py-2 rounded-xl text-xs font-semibold border border-gray-200 text-gray-700 hover:border-gray-400 transition-all";
+            });
+            btnElement.className = "size-btn px-4 py-2 rounded-xl text-xs font-semibold border border-gray-900 bg-gray-900 text-white transition-all";
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 6. SHOPPING CART & CHECKOUT LOGIC
+        // ==========================================
+        function quickAddDefault(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const defaultSize = product.sizes.includes('M') ? 'M' : product.sizes[0];
+            addToCart(productId, defaultSize);
+        }
+
+        function addToCart(productId, size) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = state.cart.find(item => item.product.id === productId && item.size === size);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                state.cart.push({ product, size, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.name}" (Size: ${size}) to bag`);
+        }
+
+        function updateCartQty(index, delta) {
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (code === 'AURA15') {
+                state.promoApplied = true;
+                showToast('Promo code AURA15 applied (15% OFF)!');
+                updateCartUI();
+            } else {
+                showToast('Invalid promo code. Try AURA15');
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            // Total item count
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3 text-gray-400">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-gray-900">Your shopping bag is empty</p>
+                        <p class="text-xs text-gray-500 mt-1">Explore our jackets and apparel to get started.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = state.cart.map((item, idx) => `
+                    <div class="flex gap-3 bg-white p-3 rounded-xl border border-gray-100 shadow-2xs">
+                        <img src="${item.product.image}" 
+                             onerror="this.src='https://placehold.co/100x120/e5e7eb/1f2937?text=Item'"
+                             alt="${item.product.name}" 
+                             class="w-16 h-20 object-cover rounded-lg bg-gray-100">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="text-xs font-semibold text-gray-900 line-clamp-1">${item.product.name}</h4>
+                                    <button onclick="removeCartItem(${idx})" class="text-gray-400 hover:text-red-500">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-gray-500 mt-0.5">Size: <span class="font-semibold text-gray-700">${item.size}</span></p>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center border border-gray-200 rounded-lg">
+                                    <button onclick="updateCartQty(${idx}, -1)" class="px-2 py-0.5 text-xs font-bold text-gray-600 hover:bg-gray-100">-</button>
+                                    <span class="px-2 text-xs font-semibold">${item.qty}</span>
+                                    <button onclick="updateCartQty(${idx}, 1)" class="px-2 py-0.5 text-xs font-bold text-gray-600 hover:bg-gray-100">+</button>
+                                </div>
+                                <span class="text-xs font-bold text-gray-900">$${(item.product.price * item.qty).toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Calculations
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.product.price * item.qty), 0);
+            const discount = state.promoApplied ? subtotal * 0.15 : 0;
+            const afterDiscount = subtotal - discount;
+            const freeShippingThreshold = 150;
+            const shippingCost = afterDiscount === 0 ? 0 : (afterDiscount >= freeShippingThreshold ? 0 : 15);
+            const finalTotal = afterDiscount + shippingCost;
+
+            // Free shipping bar progress
+            const progress = Math.min((afterDiscount / freeShippingThreshold) * 100, 100);
+            document.getElementById('shipping-bar').style.width = `${progress}%`;
+            if (afterDiscount >= freeShippingThreshold) {
+                document.getElementById('shipping-msg').textContent = "🎉 You've unlocked FREE Express Shipping!";
+            } else {
+                const remaining = (freeShippingThreshold - afterDiscount).toFixed(2);
+                document.getElementById('shipping-msg').textContent = `Add $${remaining} more for FREE Express Shipping!`;
+            }
+
+            // Summary Numbers
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            if (state.promoApplied && subtotal > 0) {
+                document.getElementById('discount-row').classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `-$${discount.toFixed(2)}`;
+            } else {
+                document.getElementById('discount-row').classList.add('hidden');
+            }
+            document.getElementById('cart-shipping').textContent = shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${finalTotal.toFixed(2)}`;
+            document.getElementById('checkout-final-total').textContent = `$${finalTotal.toFixed(2)}`;
+
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function openCheckoutModal() {
+            toggleCartDrawer();
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function processOrder(e) {
+            e.preventDefault();
+            const randomOrder = 'AUR-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('order-number').textContent = randomOrder;
+            
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('checkout-success-view').classList.remove('hidden');
+            
+            // Clear cart
+            state.cart = [];
+            state.promoApplied = false;
+            updateCartUI();
+        }
+
+        // ==========================================
+        // 7. WISHLIST & UTILITY MODALS
+        // ==========================================
+        function toggleWishlist(productId) {
+            const idx = state.wishlist.indexOf(productId);
+            const product = products.find(p => p.id === productId);
+            if (idx === -1) {
+                state.wishlist.push(productId);
+                showToast(`Saved "${product.name}" to wishlist`);
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast(`Removed from wishlist`);
+            }
+            renderProducts();
+            updateWishlistUI();
+        }
+
+        function updateWishlistUI() {
+            const badge = document.getElementById('wishlist-badge');
+            const list = document.getElementById('wishlist-items');
+
+            if (state.wishlist.length > 0) {
+                badge.textContent = state.wishlist.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (state.wishlist.length === 0) {
+                list.innerHTML = `<p class="text-center text-sm text-gray-500 py-8">No saved items yet. Click the heart icon on any jacket or outfit!</p>`;
+                return;
+            }
+
+            list.innerHTML = state.wishlist.map(id => {
+                const p = products.find(item => item.id === id);
+                return `
+                    <div class="flex items-center justify-between p-2.5 border border-gray-100 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <img src="${p.image}" class="w-12 h-14 object-cover rounded-lg">
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-900">${p.name}</h4>
+                                <span class="text-xs font-bold text-amber-700">$${p.price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="quickAddDefault(${p.id}); toggleWishlistModal();" class="px-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-lg hover:bg-gray-800">
+                                Move to Bag
+                            </button>
+                            <button onclick="toggleWishlist(${p.id})" class="p-1.5 text-gray-400 hover:text-red-500">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleWishlistModal() {
+            document.getElementById('wishlist-modal').classList.toggle('hidden');
+        }
+
+        function openSizeGuideModal() {
+            document.getElementById('size-guide-modal').classList.remove('hidden');
+        }
+
+        function closeSizeGuideModal() {
+            document.getElementById('size-guide-modal').classList.add('hidden');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Welcome to AURA! Use code AURA15 at checkout.');
+        }
+
+        // Custom Toast Notification System
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-gray-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0";
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-amber-400 shrink-0"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
